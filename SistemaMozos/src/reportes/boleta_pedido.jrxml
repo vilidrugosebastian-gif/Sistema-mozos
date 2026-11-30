@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="boleta_pedido" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b2f6c9a1-5d3b-4c8e-9f1a-2e7d8c9b0a1e">
+
+    <!-- PARÁMETRO QUE RECIBE EL ID DEL PEDIDO -->
+    <parameter name="id_pedido" class="java.lang.Integer"/>
+
+    <!-- CAMPOS QUE VIENEN DEL SQL (JOIN) -->
+    <field name="nombre_producto" class="java.lang.String"/>
+    <field name="cantidad" class="java.lang.Integer"/>
+    <field name="precio" class="java.lang.Double"/>
+    <field name="subtotal" class="java.lang.Double"/>
+    <field name="comentario" class="java.lang.String"/>
+
+    <!-- VARIABLES PARA EL TOTAL -->
+    <variable name="TotalGeneral" class="java.lang.Double" calculation="Sum">
+        <variableExpression><![CDATA[$F{subtotal}]]></variableExpression>
+    </variable>
+
+    <!-- ENCABEZADO DE LA BOLETA -->
+    <title>
+        <band height="100">
+            <staticText>
+                <reportElement x="0" y="0" width="555" height="30" forecolor="#1f4e79" uuid="c3f7d0b2-6e4c-5d9f-0a2b-3f8e9d0c1b2b"/>
+                <textElement textAlignment="Center">
+                    <font fontName="SansSerif" size="20" isBold="true"/>
+                </textElement>
+                <text><![CDATA[POLLERÍA EL BUEN SABOR]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="30" width="555" height="20" forecolor="#333333" uuid="d4a8e1c3-7f5d-6e0a-1b3c-4a9f0e1d2c3c"/>
+                <textElement textAlignment="Center">
+                    <font size="12"/>
+                </textElement>
+                <text><![CDATA[RUC: 20123456789 - Av. Los Álamos 123, Miraflores]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="60" width="555" height="20" forecolor="#000000" uuid="e5b9f2d4-8a6e-7f1b-2c4d-5b0a1f2e3d4d"/>
+                <textElement textAlignment="Center">
+                    <font size="14" isBold="true"/>
+                </textElement>
+                <text><![CDATA[BOLETA DE VENTA ELECTRÓNICA]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="80" width="555" height="15" forecolor="#333333" uuid="f6c0a3e5-9b7f-8a2c-3d5e-6c1b2a3f4e5e"/>
+                <textElement textAlignment="Center">
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[N° Ticket: ]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="150" y="80" width="50" height="15" forecolor="#000000" uuid="a7d1b4f6-0c8a-9b3d-4e6f-7d2c3b4a5f6f"/>
+                <textElement textAlignment="Left">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{id_pedido}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <!-- CABECERA DE LA TABLA DE PRODUCTOS -->
+    <columnHeader>
+        <band height="20">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="20" backcolor="#d9e2f3" uuid="b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d1"/>
+                <graphicElement><pen lineWidth="0.5" lineColor="#8ea9db"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="10" y="0" width="200" height="20" forecolor="#1f4e79" uuid="c3f7d0b2-6e4c-5d9f-0a2b-3f8e9d0c1b2c"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Descripción]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="210" y="0" width="50" height="20" forecolor="#1f4e79" uuid="d4a8e1c3-7f5d-6e0a-1b3c-4a9f0e1d2c3d"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Cant.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="260" y="0" width="100" height="20" forecolor="#1f4e79" uuid="e5b9f2d4-8a6e-7f1b-2c4d-5b0a1f2e3d4e"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[P. Unit.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="360" y="0" width="185" height="20" forecolor="#1f4e79" uuid="f6c0a3e5-9b7f-8a2c-3d5e-6c1b2a3f4e5f"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Subtotal]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- DETALLE: SE REPITE POR CADA PRODUCTO DEL PEDIDO -->
+    <detail>
+        <band height="25">
+            <line>
+                <reportElement x="0" y="24" width="555" height="1" forecolor="#cccccc" uuid="a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6a"/>
+                <graphicElement><pen lineWidth="0.5"/></graphicElement>
+            </line>
+            <!-- Nombre Producto y Comentario -->
+            <textField isStretchWithOverflow="true">
+                <reportElement x="10" y="0" width="200" height="25" forecolor="#333333" uuid="b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d2"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{nombre_producto} + ($F{comentario} != null ? " (" + $F{comentario} + ")" : "")]]></textFieldExpression>
+            </textField>
+            <!-- Cantidad -->
+            <textField>
+                <reportElement x="210" y="0" width="50" height="25" forecolor="#333333" uuid="c3f7d0b2-6e4c-5d9f-0a2b-3f8e9d0c1b2d"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+            </textField>
+            <!-- Precio Unitario -->
+            <textField pattern="#,##0.00">
+                <reportElement x="260" y="0" width="100" height="25" forecolor="#333333" uuid="d4a8e1c3-7f5d-6e0a-1b3c-4a9f0e1d2c3e"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{precio}]]></textFieldExpression>
+            </textField>
+            <!-- Subtotal -->
+            <textField pattern="#,##0.00">
+                <reportElement x="360" y="0" width="185" height="25" forecolor="#333333" uuid="e5b9f2d4-8a6e-7f1b-2c4d-5b0a1f2e3d4f"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- PIE DE PÁGINA: TOTAL A PAGAR -->
+    <summary>
+        <band height="60">
+            <line>
+                <reportElement x="0" y="0" width="555" height="1" forecolor="#000000" uuid="f6c0a3e5-9b7f-8a2c-3d5e-6c1b2a3f4e5a"/>
+                <graphicElement><pen lineWidth="1"/></graphicElement>
+            </line>
+            <staticText>
+                <reportElement x="350" y="10" width="100" height="20" forecolor="#000000" uuid="a7d1b4f6-0c8a-9b3d-4e6f-7d2c3b4a5f6b"/>
+                <textElement textAlignment="Right">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[TOTAL A PAGAR:]]></text>
+            </staticText>
+            <textField pattern="S/ #,##0.00">
+                <reportElement x="460" y="10" width="95" height="20" forecolor="#1f4e79" uuid="b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d3"/>
+                <textElement textAlignment="Right">
+                    <font size="14" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$V{TotalGeneral}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="0" y="40" width="555" height="20" forecolor="#999999" uuid="c3f7d0b2-6e4c-5d9f-0a2b-3f8e9d0c1b2e"/>
+                <textElement textAlignment="Center">
+                    <font size="9"/>
+                </textElement>
+                <text><![CDATA[¡Gracias por su preferencia! Vuelva pronto.]]></text>
+            </staticText>
+        </band>
+    </summary>
+</jasperReport>
